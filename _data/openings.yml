@@ -1,0 +1,21 @@
+# Open positions shown on the Join Us page (_pages/join.md).
+#
+# Fields:
+#   title:    title of the opening or thesis
+#   keywords: list of short keywords
+#   pdf:      description PDF; a file name in assets/pdf/openings/ or a full URL
+#   tiss:     link to the TU Wien TISS page
+#   note:     optional short line (e.g. start date, funding, "co-supervised with ...")
+#
+# Example:
+#   - title: Safe Reinforcement Learning for Autonomous Drones
+#     keywords: [Reinforcement learning, Safety, UAVs]
+#     pdf: safe-rl-drones.pdf
+#     tiss: https://tiss.tuwien.ac.at/...
+#     note: Start in spring 2027
+
+phd: []
+
+msc: []
+
+bsc: []

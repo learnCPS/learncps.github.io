@@ -1,0 +1,72 @@
+# Content of the Resources page (_pages/resources.md), one entry per tab.
+#
+# Each tab has groups; each group has items with:
+#   title:       item name (linked to url)
+#   url:         link; site pages start with /, e.g. /publication-planner/
+#                PDFs live in assets/pdf/<category>/, e.g. /assets/pdf/talks/slides.pdf
+#                (publications/, awards/, lab/, talks/, openings/; add new folders as needed)
+#   icon:        Font Awesome 6 solid icon name, e.g. fa-code
+#   code:        optional short command shown as code, e.g. pip install ...
+#   description: one or two sentences
+#   by:          optional author / source line
+#   links:       optional extra links: [{label: Notes, url: https://...}]
+
+- id: tools
+  title: Tools
+  icon: fa-screwdriver-wrench
+  groups:
+    - title: Publication Tools
+      items:
+        - title: Publication Planner
+          url: /publication-planner/
+          icon: fa-calendar-days
+          description: Conference calendar with submission deadlines and Journals we publish in.
+        - title: The Heilmeier Catechism
+          url: /heilmeier-catechism/
+          icon: fa-clipboard-question
+          description: Eight questions for framing a research project, and how to use them in papers, talks and proposals.
+    - title: Presentation Tools
+      items:
+        - title: How (Not) to Give a Talk
+          url: /assets/pdf/talks/how-not-to-give-a-talk.pdf
+          icon: fa-person-chalkboard
+          description: "Slides on preparing and giving a research talk: know your audience and setup, keep the structure simple, design clean slides, equations and figures, and deliver with a clear take-away message."
+
+- id: software
+  title: Software
+  icon: fa-code
+  empty: Open-source code from the lab will appear here.
+  groups: 
+    - title: Open-Source Software
+      items:
+        - title: Online Deterministic Annealing
+          url: https://github.com/MavridisChristos/OnlineDeterministicAnnealing
+          icon: fa-code
+          code: pip install online-deterministic-annealing
+          description: A hierarchical general-purpose learning architecture for applications in which computational resources are limited, and robustness and interpretability are prioritized. Appropriate for system identification, supervised, unsupervised and reinforcement learning.
+        - title: Risk-Sensitive Reinforcement Learning
+          url: https://github.com/MavridisChristos/RiskSensitiveRL
+          icon: fa-code
+          description: Model-free (Actor-Critic and REINFORCE) algorithms for risk-sensitive reinforcement learning using exponential criteria.
+        - title: Real-Time EEG Signal Acquisition and Processing
+          url: https://github.com/MavridisChristos/BiosignalAcquisition
+          icon: fa-code
+          description: A Bash/C++ interface for real-time EEG signal acquisition and processing for the BioSemi Active II device.
+
+- id: misc
+  title: Misc
+  icon: fa-shapes
+  groups:
+    - title: Thoughts on Academic Life and Research
+      items:
+        - title: "What are we optimizing? Short-term sum or long-term max?"
+          url: http://publish.illinois.edu/liberzon/2014/12/04/what-are-we-optimizing-short-term-sum-or-long-term-max/
+          icon: fa-feather
+          by: Daniel Liberzon
+        - title: On the Function and Value of Academic Writing
+          url: https://youtu.be/vtIzMaLkCaM
+          icon: fa-feather
+          by: Larry McEnerney
+          links:
+            - label: Notes
+              url: https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/5/7046/files/2014/10/UnivChic_WritingProg-1grt232.pdf

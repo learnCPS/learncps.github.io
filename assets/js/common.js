@@ -17,6 +17,32 @@ $(document).ready(function () {
   });
   $("a").removeClass("waves-effect waves-light");
 
+  // citation panel (publications): switch between the text citation and BibTeX
+  $(document).on("click", ".cite-tab", function () {
+    var panel = $(this).closest(".cite-panel");
+    var which = $(this).data("cite");
+    panel.find(".cite-tab").removeClass("active").attr("aria-selected", "false");
+    $(this).addClass("active").attr("aria-selected", "true");
+    panel.find("[data-cite-pane]").each(function () {
+      this.hidden = $(this).data("cite-pane") !== which;
+    });
+  });
+
+  // copy the citation or BibTeX that is currently shown
+  $(document).on("click", ".cite-copy", function () {
+    var button = $(this);
+    var pane = button.closest(".cite-panel").find("[data-cite-pane]:not([hidden])");
+    var code = pane.find("pre code");
+    var text = (code.length ? code.text() : pane.text()).replace(/\s+\n/g, "\n").trim();
+    if (!code.length) text = text.replace(/\s+/g, " ");
+    navigator.clipboard.writeText(text).then(function () {
+      button.find("span").text("Copied");
+      setTimeout(function () {
+        button.find("span").text("Copy");
+      }, 1500);
+    });
+  });
+
   // bootstrap-toc
   if ($("#toc-sidebar").length) {
     // remove related publications years from the TOC

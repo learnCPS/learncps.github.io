@@ -3,30 +3,30 @@ layout: page
 title: Publication Planner
 stitle: Publication Planner
 permalink: /publication-planner/
-description:
+description: Conference deadlines and target journals by research direction.
 nav: false
 ---
 
-<div class="conference-calendar">
+<div class="conference-calendar lcps-research lcps-planner">
 
-<h2> Conference Calendar </h2>
-<p class="cal-intro">Submission deadlines and conference dates by research direction. Select a direction below to filter.</p>
+<nav class="lcps-toc" aria-label="On this page">
+  <a href="#calendar">Conference Calendar</a>
+  <a href="#conferences">Conferences</a>
+  <a href="#journals">Journals</a>
+</nav>
+
+<h2 id="calendar" class="lcps-section">Conference Calendar</h2>
+<p class="cal-intro">Submission deadlines and conference dates by research direction. Select a direction to filter.</p>
 
 {% include conference_calendar.liquid %}
 
-<br>
-<br>
-
-<h2> Conferences </h2>
-<p class="cal-intro">All tracked conferences by research direction. Select a direction below to filter.</p>
+<h2 id="conferences" class="lcps-section">Conferences</h2>
+<p class="cal-intro">All tracked conferences by research direction. Select a direction to filter.</p>
 
 {% include direction_list.liquid data_key="conferences" %}
 
-<br>
-<br>
-
-<h2> Journals </h2>
-<p class="cal-intro">All tracked journals by research direction. Select a direction below to filter.</p>
+<h2 id="journals" class="lcps-section">Journals</h2>
+<p class="cal-intro">All tracked journals by research direction, with typical paper length and format. Select a direction to filter.</p>
 
 {% include direction_list.liquid data_key="journal_list" %}
 

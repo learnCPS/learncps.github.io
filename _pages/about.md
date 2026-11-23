@@ -2,44 +2,73 @@
 layout: about
 title: Home
 permalink: /
-# hero:  # logo strip on top of the home page (currently shown in the navbar instead, see logo_tagline in _config.yml)
-#   image: learnCPS-full-transparent.png
-#   image_dark: learnCPS-full-night-transparent.png # shown instead of image in dark mode
-#   tagline: Learning for Cyber-Physical-Systems &middot; TU Wien
 
-news: true  # includes a list of news items
+news: false  # the full news list is off here; the home page shows the latest items in its own section below
 latest_posts: false  # includes a list of the newest posts
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: false  # includes social icons
 ---
 
-
-<p style="text-align: center; margin: -1.25rem 0 0;">
-  <img src="{{ '/assets/img/learnCPS-full-transparent.png' | relative_url }}" alt="learnCPS logo" class="learncps-logo logo-light" style="max-width: 250px; width: 100%; height: auto;">
-  <img src="{{ '/assets/img/learnCPS-full-night-transparent.png' | relative_url }}" alt="learnCPS logo" class="learncps-logo logo-dark" style="max-width: 250px; width: 100%; height: auto;">
-</p>
-<p class="about-tagline" style="text-align: center;">Learning for Cyber-Physical-Systems &middot; TU Wien</p>
-
-<hr class="about-separator">
-
-
-<!-- <h2> About </h2> -->
-
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <p class="home-kicker">TU Wien &middot; Faculty of Informatics</p>
+    <h1 class="home-title">Learning for <span class="nowrap">Cyber-Physical</span> Systems</h1>
+    <p class="home-subtitle">Led by <a href="{{ '/people/' | relative_url }}">Asst. Prof. Christos Mavridis</a></p>
+    <p class="home-mission">
+      We develop mathematical tools and computational algorithms to analyze adaptation and learning in complex and dynamic Cyber-Physical-Human Systems towards <strong>safe, robust, efficient, and interpretable autonomy</strong>.
+    </p>
+    <div class="home-actions">
+      <a class="lcps-btn lcps-btn-light" href="{{ '/research/' | relative_url }}">Our research <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="lcps-btn lcps-btn-ghost" href="{{ '/join/' | relative_url }}">Join us</a>
+    </div>
+  </div>
+  <aside class="home-hero-card" aria-label="Disciplines">
+    <ul class="home-disciplines">
+      <li style="--c: #9A6B8E"><i class="fa-solid fa-sliders"></i><span><strong>Control</strong>Dynamics, feedback, stability</span></li>
+      <li style="--c: #5B4FC4"><i class="fa-solid fa-bullseye"></i><span><strong>Optimization</strong>Analysis, numerics, probability</span></li>
+      <li style="--c: #3B6EA8"><i class="fa-solid fa-brain"></i><span><strong>Learning</strong>Information, statistics, neuroscience</span></li>
+    </ul>
+    <img class="home-tu" src="{{ '/assets/img/tuwien-informatics-white-transparent.png' | relative_url }}" alt="TU Wien Informatics">
+  </aside>
+  <div class="home-crumbs">
+    <a href="https://informatics.tuwien.ac.at/orgs/e191-01/" target="_blank" rel="noopener">Cyber-Physical Systems Research Unit</a>
+    <a href="https://informatics.tuwien.ac.at/orgs/e191/" target="_blank" rel="noopener">Institute of Computer Engineering</a>
+    <a href="https://informatics.tuwien.ac.at/" target="_blank" rel="noopener">Faculty of Informatics</a>
+    <a href="https://www.tuwien.at/en/" target="_blank" rel="noopener">TU Wien</a>
+  </div>
+</section>
+<!-- 
 <figure class="pi-message">
-  <blockquote>We bring together learning, optimization, and control theory to study and develop intelligent and interacting Cyber-Physical-Human Systems. </blockquote>
+  <blockquote>We bring together learning, optimization, and control theory to study and develop intelligent and interacting Cyber-Physical-Human Systems.</blockquote>
   <figcaption>
     <a href="{{ '/people/' | relative_url }}" class="pi-message-photo">
       <img src="{{ '/assets/img/profile_pic.png' | relative_url }}" alt="Christos Mavridis" class="rounded-circle z-depth-1">
     </a>
     <span class="pi-message-signature">
       <a href="{{ '/people/' | relative_url }}">Asst. Prof. Christos Mavridis</a>
-      <span class="pi-message-role">Principal Investigator, <span class="learncps-wordmark"><span class="learn">Learn</span><span class="cps">CPS</span></span> lab </span>
+      <span class="pi-message-role">Principal Investigator, <span class="learncps-wordmark"><span class="learn">Learn</span><span class="cps">CPS</span></span> lab</span>
     </span>
   </figcaption>
-</figure>
+</figure> -->
 
 
-<p style="text-align: center;">
-  <img src="{{ '/assets/img/learncps-topics.png' | relative_url }}" alt="learnCPS research topics" class="logo-light" style="max-width: 820px; width: 100%; height: auto; background-color: #ffffff; border-radius: 1rem; padding: 1rem;">
-  <img src="{{ '/assets/img/learncps-topics.png' | relative_url }}" alt="learnCPS research topics" class="logo-dark" style="max-width: 820px; width: 100%; height: auto; background-color: #c4c4c4; border-radius: 1rem; padding: 1rem;">
-</p>
+
+<section class="home-news">
+  <div class="home-section-head">
+    <h2>News</h2>
+  </div>
+  {% include news_list.liquid visible=5 %}
+</section>
+
+<nav class="home-explore" aria-label="Explore LearnCPS">
+  <div class="home-explore-links">
+    <a href="{{ '/research/' | relative_url }}"><i class="fa-solid fa-diagram-project"></i>Research</a>
+    <a href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i>Publications</a>
+    <a href="{{ '/people/' | relative_url }}"><i class="fa-solid fa-users"></i>People</a>
+    <a href="{{ '/join/' | relative_url }}"><i class="fa-solid fa-user-plus"></i>Join Us</a>
+  </div>
+</nav>
+
+
+
+

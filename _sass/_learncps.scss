@@ -1,0 +1,2530 @@
+/*******************************************************************************
+ * LearnCPS look: navy navbar, home hero, research cards.
+ * Palette follows the lab poster (lcps.sty).
+ ******************************************************************************/
+
+$lcps-navy: #0f2d52;
+$lcps-navy-deep: #0a2140;
+$lcps-blue: #3b6ea8;
+$lcps-sky: #8fc1ee;
+$lcps-light: #f2f5f9;
+$lcps-gray: #5a6472;
+
+:root {
+  --global-theme-color: #{$lcps-blue};
+  --global-hover-color: #{$lcps-navy};
+  --global-footer-bg-color: #{$lcps-navy};
+  --global-footer-text-color: #b8cbe0;
+  --lcps-surface: #{$lcps-light};
+  --lcps-card-bg: #ffffff;
+  --lcps-card-border: #e3e9f0;
+  --lcps-heading: #{$lcps-navy};
+  --lcps-muted: #{$lcps-gray};
+}
+
+html[data-theme="dark"] {
+  --global-theme-color: #9cc3ea;
+  --global-hover-color: #c7defa;
+  --global-footer-bg-color: #{$lcps-navy-deep};
+  --global-footer-text-color: #b8cbe0;
+  --global-footer-link-color: #ffffff;
+  --lcps-surface: #1f2833;
+  --lcps-card-bg: #24272b;
+  --lcps-card-border: #343a42;
+  --lcps-heading: #e3edf8;
+  --lcps-muted: #a3adb9;
+}
+
+// The home hero bleeds to the window edges
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ---------------------------------------------------------------- Navbar -- */
+
+.navbar.navbar-light {
+  opacity: 1;
+  background-color: $lcps-navy;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 14px rgba(10, 33, 64, 0.18);
+
+  .navbar-brand-strip {
+    padding: 0.4rem 0;
+
+    .navbar-logo {
+      height: 2.6rem;
+      border-radius: 0;
+    }
+  }
+
+  .navbar-nav {
+    align-items: center;
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.78);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    padding: 0.5rem 0.9rem;
+    transition: color 0.15s ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0.9rem;
+      right: 0.9rem;
+      bottom: 0.15rem;
+      height: 2px;
+      border-radius: 2px;
+      background: $lcps-sky;
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      color: #ffffff;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    color: #ffffff;
+    font-weight: 600;
+
+    &::after {
+      transform: scaleX(1);
+    }
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  .toggle-container {
+    margin-left: 0.5rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  #light-toggle {
+    color: rgba(255, 255, 255, 0.85);
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+
+  // light-toggle icons sit in the same row as the links
+  #light-toggle-system,
+  #light-toggle-dark,
+  #light-toggle-light {
+    padding: 0.5rem 0.25rem !important;
+  }
+
+  .navbar-toggler {
+    border: 0;
+
+    .icon-bar {
+      background-color: #ffffff;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+}
+
+html[data-theme="dark"] .navbar.navbar-light {
+  background-color: $lcps-navy-deep;
+}
+
+// Collapsed (mobile) menu: a navy panel with left-aligned links
+.navbar.navbar-light:not(.navbar-expand-sm) .navbar-collapse {
+  text-align: left !important;
+
+  .navbar-nav {
+    align-items: stretch;
+    padding: 0.5rem 0 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.6rem 0.25rem;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .nav-item.active > .nav-link {
+    color: $lcps-sky;
+  }
+
+  .toggle-container {
+    margin: 0.25rem 0 0;
+    padding: 0.5rem 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ---------------------------------------------------------------- Footer -- */
+
+footer.fixed-bottom,
+footer.sticky-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* --------------------------------------------------------------- Buttons -- */
+
+.lcps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  border: 1.5px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  i {
+    font-size: 0.85em;
+  }
+}
+
+.lcps-btn-light {
+  background: #ffffff;
+  color: $lcps-navy !important;
+
+  &:hover {
+    background: #e6f0fa;
+  }
+}
+
+.lcps-btn-ghost {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.45);
+
+  &:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ------------------------------------------------------------ Home: hero -- */
+
+.home-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 3rem;
+  align-items: center;
+  margin: -3rem 0 3rem; // cancels the container's mt-5
+  padding: 3.75rem 0 3.5rem;
+  color: #ffffff;
+  isolation: isolate;
+
+  // Full-bleed background behind the container-width content
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.11) 1px, transparent 1.6px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 90% at 85% 30%, rgba(59, 110, 168, 0.55), transparent 70%),
+      radial-gradient(ellipse 50% 70% at 10% 110%, rgba(91, 79, 196, 0.35), transparent 70%),
+      linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+  }
+}
+
+html[data-theme="dark"] .home-hero::before {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(ellipse 60% 90% at 85% 30%, rgba(59, 110, 168, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 10% 110%, rgba(91, 79, 196, 0.25), transparent 70%),
+    linear-gradient(160deg, $lcps-navy-deep 0%, #0f2d52 100%);
+}
+
+.home-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $lcps-sky;
+}
+
+body .home-hero h1.home-title {
+  margin: 0;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.home-title .nowrap {
+  white-space: nowrap;
+  color: inherit; // the theme colours every span with the page text colour
+}
+
+.home-subtitle {
+  margin: 0.6rem 0 1.25rem;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #b8d5f2;
+}
+
+.home-mission {
+  max-width: 36rem;
+  margin: 0 0 1.75rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+
+  strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 1 / -1; // spans under both the text and the card
+  margin-top: -1rem;
+
+  span,
+  a {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  a:hover {
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+.home-hero-card {
+  padding: 1.4rem 1.4rem 1.2rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+}
+
+.home-disciplines {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+
+  // thin vertical line linking the three nodes
+  &::before {
+    content: "";
+    position: absolute;
+    left: 1.2rem;
+    top: 1.4rem;
+    bottom: 1.4rem;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.5rem 0;
+  }
+
+  i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--c);
+    color: #ffffff;
+    font-size: 1rem;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+  }
+
+  span {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  strong {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+}
+
+.home-loop,
+.lcps-loop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.home-loop {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+
+  span {
+    color: #ffffff;
+  }
+
+  i {
+    color: $lcps-sky;
+  }
+}
+
+.home-tu {
+  display: block;
+  height: 1.6rem;
+  width: auto;
+  margin: 1.1rem auto 0;
+  opacity: 0.85;
+}
+
+@media (max-width: 991.98px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2.75rem 0 2.5rem;
+  }
+
+  .home-hero-card {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-hero {
+    padding: 2.25rem 0 2rem;
+  }
+
+  .home-mission {
+    font-size: 1rem;
+  }
+}
+
+/* -------------------------------------------------------- Home: sections -- */
+
+.home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    margin: 0;
+  }
+
+  a {
+    font-weight: 600;
+    font-size: 0.95rem;
+
+    i {
+      font-size: 0.8em;
+      margin-left: 0.2rem;
+    }
+  }
+}
+
+.home-section-lead {
+  color: var(--lcps-muted);
+  max-width: 46rem;
+  margin-bottom: 1.25rem;
+}
+
+.home-network {
+  margin-bottom: 3rem;
+}
+
+.home-news {
+  margin-bottom: 3rem;
+}
+
+// Closing row of the home page: four pill links to the main pages
+.home-explore {
+  margin: 0 0 2.5rem;
+}
+
+.home-explore-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    // same layers as the home hero, scaled to a pill
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 1.6px) 0 0 / 12px 12px,
+      radial-gradient(ellipse 70% 140% at 90% 0%, rgba(59, 110, 168, 0.65), transparent 70%),
+      radial-gradient(ellipse 60% 140% at 0% 120%, rgba(91, 79, 196, 0.4), transparent 70%),
+      linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+    box-shadow: 0 3px 10px rgba(15, 45, 82, 0.15);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease,
+      filter 0.15s ease;
+
+    i {
+      font-size: 0.9em;
+      color: $lcps-sky;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: #ffffff;
+      filter: brightness(1.18);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 45, 82, 0.28);
+    }
+  }
+}
+
+html[data-theme="dark"] .home-explore-links a {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+// 2 x 2 grid instead of a 3 + 1 wrap on narrow screens
+@media (max-width: 767.98px) {
+  .home-explore-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    a {
+      justify-content: center;
+      padding: 0.65rem 0.75rem;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ News -- */
+
+// Scrolling list (home page): the script in news_list.liquid sets the exact
+// max-height for N items; this is the no-JS fallback.
+.lcps-news-scroll {
+  position: relative;
+  max-height: 28rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.5rem !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lcps-card-border) transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+  }
+
+  // the line under the last visible item hints that the list continues
+  &.is-scrolling {
+    border-bottom: 1px solid var(--lcps-card-border);
+  }
+}
+
+.lcps-news {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--lcps-card-border);
+
+    &:first-child {
+      padding-top: 0.25rem;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  time {
+    flex: none;
+    width: 3.6rem;
+    padding: 0.35rem 0 0.3rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    line-height: 1.1;
+    background: var(--lcps-surface);
+    border-top: 3px solid $lcps-blue;
+  }
+
+  .lcps-news-month {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--lcps-heading);
+  }
+
+  .lcps-news-year {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--lcps-muted);
+  }
+
+  .lcps-news-body {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.15rem;
+    font-size: 1rem;
+    line-height: 1.45;
+
+    b {
+      font-weight: 600;
+      color: var(--lcps-heading);
+    }
+
+    // the news files use <font size="1"> for their detail lines
+    font {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-size: 0.85rem;
+      color: var(--lcps-muted);
+    }
+
+    br + font {
+      margin-top: 0.15rem;
+    }
+  }
+}
+
+.about-main .home-heading {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--lcps-card-border);
+
+  a:hover {
+    text-decoration: none;
+    color: var(--global-theme-color) !important;
+  }
+}
+
+// Section headings across the home and research pages
+.about-main h2,
+.lcps-research h2.lcps-section {
+  color: var(--lcps-heading);
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- Figure -- */
+
+.lcps-figure {
+  margin: 0;
+  text-align: center;
+
+  img {
+    width: 100%;
+    height: auto;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    background: #ffffff; // the figures are drawn on white, also in dark mode
+    border: 1px solid var(--lcps-card-border);
+    box-shadow: 0 6px 24px rgba(15, 45, 82, 0.08);
+    transition: box-shadow 0.2s ease;
+  }
+
+  a:hover img {
+    box-shadow: 0 10px 32px rgba(15, 45, 82, 0.16);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--lcps-muted);
+  }
+}
+
+// Smaller figure on the home page; clicking opens it full size (medium-zoom)
+.lcps-figure-compact {
+  max-width: 640px;
+  margin: 0 auto;
+
+  img[data-zoomable] {
+    cursor: zoom-in;
+  }
+
+  figcaption {
+    color: var(--lcps-muted);
+  }
+}
+
+.lcps-zoom-hint {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: var(--global-theme-color);
+
+  i {
+    margin-right: 0.25rem;
+  }
+}
+
+// Zoomed images open above the fixed navbar (z-index 1030)
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 1050;
+}
+
+// Navy backdrop behind zoomed images (overrides medium-zoom's inline colour)
+.medium-zoom-overlay {
+  background: rgba(15, 45, 82, 0.94) !important;
+}
+
+.medium-zoom-image--opened {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .lcps-figure img {
+  background: #f4f6f9;
+}
+
+@media (max-width: 576px) {
+  .lcps-figure img {
+    padding: 0.5rem;
+  }
+}
+
+/* --------------------------------------------------------- Research page -- */
+
+.lcps-research {
+  p {
+    text-align: left;
+  }
+
+  // Mission box with the "dynamical systems <-> recursive algorithms" motto
+  // on the right, as in the poster's vision box
+  .lcps-mission {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    align-items: center;
+    margin: 0.5rem 0 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    border-left: 4px solid $lcps-blue;
+    background: var(--lcps-surface);
+
+    p {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.6;
+      color: var(--lcps-heading);
+    }
+
+    strong {
+      color: var(--lcps-heading);
+    }
+  }
+
+  .lcps-intro p {
+    margin: 0;
+    line-height: 1.7;
+  }
+
+  .lcps-loop {
+    flex-direction: column;
+    gap: 0.35rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--lcps-card-border);
+    text-align: center;
+    white-space: nowrap;
+
+    span {
+      color: var(--lcps-heading);
+    }
+
+    i {
+      font-size: 1.3rem;
+      color: $lcps-blue;
+    }
+  }
+
+  .lcps-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0 0.5rem;
+
+    a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--lcps-card-border);
+      color: var(--global-text-color);
+
+      &:hover {
+        text-decoration: none;
+        border-color: $lcps-blue;
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  h2.lcps-section {
+    margin: 2.75rem 0 0.75rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid $lcps-blue;
+    font-size: 1.6rem;
+    scroll-margin-top: 90px;
+  }
+
+  .lcps-lead {
+    color: var(--lcps-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  h3.lcps-group {
+    margin: 1.5rem 0 0.6rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--c);
+  }
+}
+
+html[data-theme="dark"] .lcps-research h3.lcps-group {
+  filter: brightness(1.45);
+}
+
+.lcps-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.lcps-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lcps-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 767.98px) {
+  .lcps-grid-2,
+  .lcps-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .lcps-research .lcps-mission {
+    grid-template-columns: 1fr;
+  }
+
+  .lcps-research .lcps-loop {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0.75rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--lcps-card-border);
+  }
+}
+
+.lcps-card {
+  padding: 1rem 1.1rem 1.05rem;
+  border-radius: 0.6rem;
+  background: var(--lcps-card-bg);
+  border: 1px solid var(--lcps-card-border);
+  border-left: 4px solid var(--c);
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--c) 6%, transparent), transparent 60%);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 45, 82, 0.09);
+  }
+
+  h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0 0 0.45rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--lcps-heading);
+
+    i {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--c);
+      color: #ffffff;
+      font-size: 0.85rem;
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--lcps-muted);
+  }
+}
+
+.lcps-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+
+  span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 0.3rem;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+  }
+}
+
+html[data-theme="dark"] .lcps-tags span {
+  color: color-mix(in srgb, var(--c) 55%, white);
+  background: color-mix(in srgb, var(--c) 25%, transparent);
+}
+
+// Research page: the two overview figures side by side, zoomable
+.lcps-glance {
+  h2.lcps-section {
+    margin-top: 2rem !important;
+  }
+
+  .lcps-lead {
+    margin-bottom: 1rem !important;
+  }
+}
+
+.lcps-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+
+  .lcps-figure {
+    margin: 0 !important;
+  }
+
+  // equal-height frames; each figure keeps its proportions inside
+  img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    padding: 0.75rem;
+    cursor: zoom-in;
+  }
+
+  figcaption {
+    text-align: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lcps-glance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lcps-research .lcps-figure {
+  margin-top: 1rem;
+}
+
+.lcps-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin: 3rem 0 1rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 0.9rem;
+  color: #ffffff;
+  background:
+    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(59, 110, 168, 0.6), transparent 70%),
+    $lcps-navy;
+
+  strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+    color: #ffffff;
+  }
+
+  span {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  > div {
+    flex: 1 1 22rem;
+  }
+}
+
+/* ---------------------------------------------------------- Site credits -- */
+
+// Discreet colophon at the bottom of the Resources page
+.site-credits {
+  margin: 2.5rem 0 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--lcps-card-border);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--lcps-muted);
+  opacity: 0.8;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--lcps-card-border);
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+/* ------------------------------------------- Research: collapsible program -- */
+
+.lcps-btn span {
+  color: inherit; // the theme colours every span with the page text colour
+}
+
+.lcps-btn-primary {
+  color: #ffffff !important;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 1.6px) 0 0 / 12px 12px,
+    radial-gradient(ellipse 70% 140% at 90% 0%, rgba(59, 110, 168, 0.65), transparent 70%),
+    linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+  box-shadow: 0 3px 10px rgba(15, 45, 82, 0.18);
+
+  &:hover {
+    filter: brightness(1.15);
+    box-shadow: 0 8px 20px rgba(15, 45, 82, 0.28);
+  }
+}
+
+.lcps-btn-outline {
+  color: var(--lcps-heading) !important;
+  border-color: color-mix(in srgb, #{$lcps-blue} 40%, transparent);
+  background: var(--lcps-card-bg);
+
+  i {
+    color: #c0392b;
+  }
+
+  &:hover {
+    border-color: $lcps-blue;
+    background: var(--lcps-surface);
+  }
+}
+
+.lcps-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 2rem 0 0.5rem;
+
+  .lcps-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+.lcps-more-toggle {
+  cursor: pointer;
+
+  i {
+    transition: transform 0.2s ease;
+  }
+
+  .lcps-more-close {
+    display: none;
+  }
+
+  &[aria-expanded="true"] {
+    i {
+      transform: rotate(180deg);
+    }
+
+    .lcps-more-open {
+      display: none;
+    }
+
+    .lcps-more-close {
+      display: inline;
+    }
+  }
+}
+
+// Collapsed by the script in research.md; without JavaScript it stays open
+.lcps-program.is-collapsed {
+  display: none;
+}
+
+.lcps-program > .lcps-toc {
+  justify-content: center;
+}
+
+@media (max-width: 576px) {
+  .lcps-more-actions .lcps-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------------------------------------------------------- Publications -- */
+
+.lcps-pubs {
+  .lcps-toc {
+    margin-top: 0.5rem;
+  }
+
+  h2.lcps-section:first-of-type {
+    margin-top: 2rem;
+  }
+
+  .publications {
+    margin-top: 0;
+
+    // Year label: small and left-aligned, with a hairline running to the right
+    h2.bibliography {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.1rem 0 0.25rem;
+      padding: 0;
+      border: 0;
+      text-align: left;
+      font-family: "Inter", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: $lcps-blue;
+
+      &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--lcps-card-border);
+      }
+    }
+
+    ol.bibliography {
+      font-size: 0.9rem;
+
+      li {
+        margin: 0;
+        padding: 0.4rem 0.6rem 0.4rem 0.4rem;
+        border-radius: 0.5rem;
+        line-height: 1.35;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+          background: var(--lcps-surface);
+        }
+
+        .row {
+          align-items: flex-start;
+        }
+
+        // Venue badge: a pill in the venue's own colour (set in _data/venues.yml)
+        .abbr abbr {
+          display: block;
+          margin-top: 0.1rem;
+          padding: 0.2rem 0.4rem;
+          border-radius: 0.9rem !important;
+          box-shadow: none;
+          font-size: 0.66rem;
+          font-weight: 700;
+          line-height: 1.2;
+          text-align: center;
+          white-space: nowrap;
+          letter-spacing: 0;
+        }
+
+        // badge column wide enough for names like "Cybernetics"
+        .abbr {
+          flex: 0 0 112px;
+          max-width: 112px;
+        }
+
+        // the text column takes the full remaining width
+        .abbr ~ div {
+          flex: 1 1 0;
+          min-width: 0;
+          max-width: none;
+        }
+
+        @media (max-width: 767.98px) {
+          .abbr {
+            flex-basis: 86px;
+            max-width: 86px;
+            padding-right: 0.5rem;
+          }
+
+          .abbr abbr {
+            font-size: 0.6rem;
+            padding: 0.3rem 0.25rem;
+          }
+        }
+
+        .title {
+          font-size: 0.95rem;
+          font-weight: 600;
+          line-height: 1.35;
+          color: var(--lcps-heading);
+          margin-bottom: 0.05rem;
+        }
+
+        // authors, venue and link buttons run together on the second line
+        .author {
+          display: inline;
+          font-size: 0.8rem;
+          color: var(--lcps-muted);
+
+          // the lab's own name is not highlighted: same style as co-authors
+          > em {
+            font-size: inherit;
+            font-style: normal;
+            font-weight: inherit;
+            color: inherit;
+            border-bottom: 0;
+          }
+        }
+
+        .periodical {
+          display: inline;
+          font-size: 0.8rem;
+          color: var(--lcps-muted);
+
+          &::before {
+            content: "\00b7";
+            margin: 0 0.4rem;
+            font-weight: 700;
+          }
+
+          em {
+            color: var(--lcps-muted);
+          }
+        }
+
+        .links {
+          display: inline-block; // the buttons wrap as one group, never singly
+          white-space: nowrap;
+          margin-left: 0.4rem;
+
+          a.btn {
+            margin: 0 0.2rem 0 0;
+            padding: 0.05rem 0.5rem;
+            line-height: 1.5;
+            vertical-align: 1px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, #{$lcps-blue} 40%, transparent);
+            background: var(--lcps-card-bg);
+            color: $lcps-blue;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            box-shadow: none;
+
+            &:hover {
+              background: $lcps-navy;
+              border-color: $lcps-navy;
+              color: #ffffff;
+            }
+          }
+        }
+
+        .hidden.open {
+          margin-top: 0.5rem;
+        }
+      }
+    }
+  }
+}
+
+html[data-theme="dark"] .lcps-pubs .publications {
+  h2.bibliography {
+    color: #9cc3ea;
+  }
+
+  ol.bibliography li .links a.btn {
+    color: #9cc3ea;
+
+    &:hover {
+      background: $lcps-blue;
+      border-color: $lcps-blue;
+      color: #ffffff;
+    }
+  }
+}
+
+/* -------------------------------------------------------- Citation panel -- */
+
+.cite-panel {
+  margin: 0.5rem 0 0.4rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--lcps-card-border);
+  background: var(--lcps-card-bg);
+  text-align: left;
+
+  // the panel has its own Copy button
+  .copy {
+    display: none !important;
+  }
+
+  .cite-bibtex figure.highlight {
+    margin: 0;
+  }
+
+  .cite-bibtex pre {
+    margin: 0;
+    padding: 0.6rem 0.75rem !important;
+    font-size: 0.78rem;
+    border-radius: 0.4rem;
+    white-space: pre-wrap; // long author lists wrap instead of being cut off
+    word-break: break-word;
+  }
+}
+
+.cite-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+
+  button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--lcps-muted);
+  }
+
+  .cite-tab {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+
+    &:hover {
+      color: var(--lcps-heading);
+    }
+
+    &.active {
+      color: #ffffff;
+      background: $lcps-navy;
+    }
+  }
+
+  .cite-copy {
+    margin-left: auto;
+    padding: 0.2rem 0.4rem;
+
+    span {
+      color: inherit;
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+html[data-theme="dark"] .cite-tabs .cite-tab.active {
+  background: $lcps-blue;
+}
+
+// the theme's .hidden p rule adds a 10px margin; the citation sits flush
+.publications ol.bibliography li .hidden p.cite-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--global-text-color);
+  user-select: all;
+}
+
+/* ---------------------------------------------------------------- People -- */
+
+.lcps-people {
+  h2.lcps-section:first-child {
+    margin-top: 1rem;
+  }
+}
+
+// PI card: photo, name, links and the Bio toggle
+.pi-card {
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--lcps-card-border);
+  border-left: 4px solid $lcps-navy;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, #{$lcps-blue} 6%, transparent), transparent 55%),
+    var(--lcps-card-bg);
+}
+
+.pi-card-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pi-photo {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 4px var(--lcps-card-bg),
+    0 0 0 5px var(--lcps-card-border),
+    0 6px 18px rgba(15, 45, 82, 0.15);
+}
+
+.pi-card .pi-info {
+  flex: 1;
+  min-width: 0;
+}
+
+body .pi-card h3.pi-name {
+  margin: 0 0 0.2rem;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--lcps-heading);
+}
+
+.lcps-research .pi-card p.pi-role {
+  margin: 0 0 0.7rem;
+  color: var(--lcps-muted);
+}
+
+.pi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--lcps-heading);
+    border: 1px solid color-mix(in srgb, #{$lcps-blue} 35%, transparent);
+    background: var(--lcps-card-bg);
+
+    i {
+      color: $lcps-blue;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: #ffffff;
+      background: $lcps-navy;
+      border-color: $lcps-navy;
+
+      i {
+        color: $lcps-sky;
+      }
+    }
+  }
+}
+
+// Bio toggle in the navy style of the other primary buttons
+.pi-card .pi-bio-toggle {
+  border: 0;
+  color: #ffffff;
+  font-weight: 600;
+  background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+  box-shadow: 0 3px 10px rgba(15, 45, 82, 0.18);
+
+  span {
+    color: inherit;
+  }
+
+  &:hover,
+  &[aria-expanded="true"] {
+    color: #ffffff;
+    background: linear-gradient(160deg, #16406f 0%, $lcps-blue 100%);
+  }
+}
+
+.pi-card .pi-bio-box {
+  border-left-color: $lcps-blue;
+  background: var(--lcps-surface);
+  text-align: left;
+
+  p {
+    color: var(--global-text-color);
+  }
+}
+
+@media (max-width: 576px) {
+  .pi-card-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pi-card .pi-info {
+    flex-direction: column;
+  }
+
+  .pi-links {
+    justify-content: center;
+  }
+}
+
+// Student cards
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .people-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .people-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.person-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--lcps-card-border);
+  background: var(--lcps-card-bg);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 45, 82, 0.09);
+  }
+}
+
+.person-photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+// no photo: initials on the hero gradient
+.person-initials {
+  display: grid;
+  place-items: center;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 1.6px) 0 0 / 10px 10px,
+    radial-gradient(ellipse 80% 120% at 90% 0%, rgba(59, 110, 168, 0.7), transparent 70%),
+    linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+}
+
+.person-info {
+  min-width: 0;
+}
+
+body .person-card h4.person-name {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lcps-heading);
+
+  a {
+    color: inherit;
+  }
+}
+
+.lcps-research .person-card p.person-role {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $lcps-blue;
+}
+
+.lcps-research .person-card p.person-topic {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--lcps-muted);
+}
+
+// "Join us" card when a section has no members yet
+.person-open {
+  border-style: dashed;
+  background: transparent;
+
+  &:hover {
+    text-decoration: none;
+    border-color: $lcps-blue;
+  }
+
+  .person-initials {
+    font-size: 1.2rem;
+    background: var(--lcps-surface);
+    color: $lcps-blue;
+  }
+}
+
+// Small "join" link under a people section
+.lcps-research p.people-join {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+
+  a {
+    color: var(--lcps-muted);
+
+    i {
+      font-size: 0.8em;
+      margin: 0 0.15rem;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+/* --------------------------------------------------------------- Join Us -- */
+
+.lcps-join {
+  .lcps-mission {
+    grid-template-columns: 1fr;
+  }
+}
+
+.openings {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.opening-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--lcps-card-border);
+  border-left: 4px solid $lcps-blue;
+  background: var(--lcps-card-bg);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 45, 82, 0.09);
+  }
+
+  // keyword pills reuse the research-card tags in the brand blue
+  .lcps-tags {
+    --c: #{$lcps-blue};
+    margin-top: 0.45rem;
+  }
+}
+
+.opening-main {
+  min-width: 0;
+}
+
+body .opening-card h4.opening-title {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--lcps-heading);
+}
+
+.lcps-research .opening-card p.opening-note {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--lcps-muted);
+}
+
+.opening-links {
+  flex: none;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.opening-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--lcps-heading) !important;
+  border: 1px solid color-mix(in srgb, #{$lcps-blue} 35%, transparent);
+  background: var(--lcps-card-bg);
+
+  i {
+    color: $lcps-blue;
+  }
+
+  .fa-file-pdf {
+    color: #c0392b;
+  }
+
+  &:hover {
+    text-decoration: none;
+    color: #ffffff !important;
+    background: $lcps-navy;
+    border-color: $lcps-navy;
+
+    i {
+      color: $lcps-sky;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .opening-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.lcps-research p.openings-empty {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px dashed var(--lcps-card-border);
+  font-size: 0.9rem;
+  color: var(--lcps-muted);
+
+  i {
+    margin-right: 0.35rem;
+    color: $lcps-blue;
+  }
+}
+
+// How to apply + contact cards
+.apply-card {
+  margin-top: 1rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--lcps-card-border);
+  background: var(--lcps-surface);
+}
+
+.lcps-research .apply-card > p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+
+.apply-mail,
+.apply-subject {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 0.35rem;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: var(--lcps-heading);
+  background: var(--lcps-card-bg);
+  border: 1px solid var(--lcps-card-border);
+}
+
+.apply-subject::before,
+.apply-subject::after {
+  content: "\201C";
+  color: var(--lcps-muted);
+}
+
+.apply-subject::after {
+  content: "\201D";
+}
+
+.apply-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    color: var(--global-text-color);
+
+    i {
+      flex: none;
+      width: 1.1rem;
+      text-align: center;
+      color: $lcps-blue;
+    }
+  }
+}
+
+// address row at the bottom of the Contact card
+.contact-address {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lcps-card-border);
+
+  .contact-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: #ffffff;
+    background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+  }
+
+  address {
+    margin: 0;
+    line-height: 1.75;
+    color: var(--global-text-color);
+
+    strong {
+      color: var(--lcps-heading);
+    }
+  }
+
+  .apply-mail {
+    margin-top: 0.35rem;
+
+    i {
+      margin-right: 0.3rem;
+      color: $lcps-blue;
+    }
+  }
+}
+
+.contact-address .contact-phone {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: var(--global-text-color);
+
+  i {
+    margin-right: 0.35rem;
+    font-size: 0.85em;
+    color: $lcps-blue;
+  }
+
+  &:hover {
+    text-decoration: none;
+    color: var(--global-theme-color);
+  }
+}
+
+/* ------------------------------------------------------------- Resources -- */
+
+.res-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid $lcps-blue;
+}
+
+.res-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--lcps-heading) !important;
+  border: 1px solid color-mix(in srgb, #{$lcps-blue} 35%, transparent);
+  background: var(--lcps-card-bg);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  i {
+    font-size: 0.9em;
+    color: $lcps-blue;
+  }
+
+  &:hover {
+    text-decoration: none;
+    background: var(--lcps-surface);
+  }
+
+  &.active {
+    color: #ffffff !important;
+    border-color: transparent;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.13) 1px, transparent 1.6px) 0 0 / 12px 12px,
+      radial-gradient(ellipse 70% 140% at 90% 0%, rgba(59, 110, 168, 0.65), transparent 70%),
+      linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+    box-shadow: 0 3px 10px rgba(15, 45, 82, 0.18);
+
+    i {
+      color: $lcps-sky;
+    }
+  }
+}
+
+// With JavaScript the tabs replace the per-panel titles
+.lcps-resources.res-js .res-panel-title {
+  display: none;
+}
+
+.lcps-resources .res-panel-title {
+  margin: 2rem 0 0.5rem;
+  color: var(--lcps-heading);
+}
+
+.lcps-resources h3.res-group {
+  margin: 0 0 0.6rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $lcps-blue;
+}
+
+.res-list + h3.res-group {
+  margin-top: 1.75rem !important;
+}
+
+.res-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.res-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--lcps-card-border);
+  background: var(--lcps-card-bg);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 45, 82, 0.09);
+  }
+}
+
+.res-card .res-icon {
+  flex: none;
+  display: grid; // beats Font Awesome's inline-block so the glyph is centred
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+}
+
+.res-body {
+  min-width: 0;
+}
+
+body .res-card h4.res-title {
+  margin: 0.15rem 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  a {
+    color: var(--lcps-heading);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
+
+  .res-ext {
+    margin-left: 0.3rem;
+    font-size: 0.65em;
+    vertical-align: 2px;
+    color: var(--lcps-muted);
+  }
+}
+
+.lcps-research .res-card p.res-by {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  color: $lcps-blue;
+  font-weight: 500;
+}
+
+.lcps-research .res-card p.res-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--lcps-muted);
+}
+
+.res-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+.res-code {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--lcps-heading);
+  background: var(--lcps-surface);
+  border: 1px solid var(--lcps-card-border);
+}
+
+.lcps-research p.site-credits {
+  text-align: center;
+}
+
+/* --------------------------------------------------- Publication Planner -- */
+
+.lcps-planner {
+  .cal-intro {
+    margin-bottom: 1rem;
+  }
+
+  // filter pills in the site's pill style; selected ones in navy
+  .cal-filter {
+    font-weight: 500;
+    color: var(--lcps-heading);
+    border-color: color-mix(in srgb, #{$lcps-blue} 35%, transparent);
+    background: var(--lcps-card-bg);
+
+    &:hover {
+      color: var(--lcps-heading);
+      border-color: $lcps-blue;
+      background: var(--lcps-surface);
+    }
+
+    &.active {
+      color: #ffffff;
+      border-color: transparent;
+      background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+    }
+  }
+
+  .cal-print-btn {
+    color: $lcps-blue;
+    border-color: color-mix(in srgb, #{$lcps-blue} 35%, transparent);
+
+    &:hover {
+      color: #ffffff;
+      background: $lcps-navy;
+      border-color: $lcps-navy;
+    }
+  }
+
+  // direction headings above the conference and journal lists
+  .conf-list-title {
+    font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $lcps-blue;
+    border-bottom: 2px solid color-mix(in srgb, #{$lcps-blue} 30%, transparent);
+  }
+
+  .conf-list li {
+    color: var(--global-text-color);
+  }
+}
+
+html[data-theme="dark"] .lcps-planner {
+  .cal-filter.active {
+    background: $lcps-blue;
+  }
+
+  .conf-list-title {
+    color: #9cc3ea;
+  }
+}
+
+/* ---------------------------------------------------- Heilmeier Catechism -- */
+
+.lcps-catechism {
+  .lcps-mission {
+    grid-template-columns: 1fr;
+  }
+
+  h2.lcps-section {
+    scroll-margin-top: 90px;
+  }
+}
+
+.hc-history p {
+  line-height: 1.7;
+}
+
+.hc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--lcps-heading);
+    background: var(--lcps-surface);
+    border: 1px solid var(--lcps-card-border);
+
+    i {
+      color: $lcps-blue;
+    }
+  }
+}
+
+// The eight questions: numbered cards, two per row
+ol.hc-questions {
+  counter-reset: hc;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+
+  li {
+    counter-increment: hc;
+    position: relative;
+    padding: 1rem 1.1rem 1rem 3.6rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--lcps-card-border);
+    background: var(--lcps-card-bg);
+
+    &::before {
+      content: counter(hc);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      display: grid;
+      place-items: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      font-family: "Archivo", "Inter", sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+    }
+  }
+
+  h4 {
+    margin: 0.2rem 0 0.4rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--lcps-heading);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--lcps-muted);
+  }
+}
+
+@media (max-width: 767.98px) {
+  ol.hc-questions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hc-tip {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.2rem;
+  border-radius: 0.75rem;
+  border-left: 4px solid #c47a1e;
+  background: color-mix(in srgb, #c47a1e 8%, var(--global-bg-color));
+
+  i {
+    margin-top: 0.2rem;
+    color: #c47a1e;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  strong {
+    color: var(--lcps-heading);
+  }
+}
+
+// Question -> where it goes: one row per mapping
+.hc-map {
+  display: grid;
+  gap: 0;
+  margin-top: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--lcps-card-border);
+  background: var(--lcps-card-bg);
+  overflow: hidden;
+}
+
+.hc-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.75rem 1.1rem;
+  border-bottom: 1px solid var(--lcps-card-border);
+  line-height: 1.55;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:nth-child(even) {
+    background: var(--lcps-surface);
+  }
+
+  > div {
+    color: var(--global-text-color);
+  }
+
+  strong {
+    color: var(--lcps-heading);
+  }
+}
+
+.hc-q {
+  flex: none;
+  min-width: 2.6rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  text-align: center;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+
+  i {
+    font-size: 0.85em;
+  }
+}
+
+// Compact layout: all eight questions visible at once on a desktop screen
+.lcps-catechism {
+  .lcps-mission {
+    margin: 0 0 0.5rem;
+    padding: 0.6rem 1rem;
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  }
+
+  h2.lcps-section {
+    margin-top: 1.25rem;
+  }
+
+  .lcps-lead {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+  }
+}
+
+ol.hc-questions.hc-compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+
+  li {
+    padding: 0.65rem 0.8rem 0.7rem;
+
+    // the number runs inline with the question, so the note keeps the full width
+    &::before {
+      content: none;
+    }
+  }
+
+  h4 {
+    margin: 0 0 0.3rem;
+    font-size: 0.86rem;
+    line-height: 1.35;
+
+    &::before {
+      content: counter(hc);
+      display: inline-grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      margin-right: 0.4rem;
+      border-radius: 50%;
+      vertical-align: 1px;
+      font-family: "Archivo", "Inter", sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+    }
+  }
+
+  p {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 991.98px) {
+  ol.hc-questions.hc-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  ol.hc-questions.hc-compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lcps-catechism .hc-history p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 0.6rem;
+}
+
+// Questions as one-line boxes; click to reveal the explanation
+.hc-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.hc-item {
+  border-radius: 0.6rem;
+  border: 1px solid var(--lcps-card-border);
+  background: var(--lcps-card-bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, #{$lcps-blue} 45%, transparent);
+  }
+
+  &[open] {
+    border-color: $lcps-blue;
+    box-shadow: 0 6px 18px rgba(15, 45, 82, 0.08);
+
+    .hc-chev {
+      transform: rotate(180deg);
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+      border-radius: 0.6rem;
+    }
+  }
+
+  .hc-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-family: "Archivo", "Inter", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+  }
+
+  .hc-text {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--lcps-heading);
+  }
+
+  // the key word of each question
+  mark {
+    padding: 0 0.3rem;
+    border-radius: 0.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: $lcps-blue;
+  }
+
+  .hc-chev {
+    flex: none;
+    font-size: 0.8rem;
+    color: $lcps-blue;
+    transition: transform 0.2s ease;
+  }
+
+  > p {
+    margin: 0;
+    padding: 0 0.9rem 0.75rem 3.25rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--lcps-muted);
+  }
+}
+
+// name in the hero byline links to People
+.home-subtitle a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 213, 242, 0.4);
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: #ffffff;
+    text-decoration-color: #ffffff;
+  }
+}

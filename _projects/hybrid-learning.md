@@ -4,7 +4,7 @@ title: Learning with Hybrid Systems
 abstract: <b>Progressively constructing hybrid learning systems</b> using homotopy optimization methods to enhance robustness and explainability for inference and control of Cyber-Physical-Human Systems.
 details:
 keywords:
-links: <b> Links:</b> <a href="/assets/pdf/mavridis2026real.pdf">(TAC26)</a> <a href="/assets/pdf/mavridis2025hybrid.pdf">(ECC25)</a> <a href="https://github.com/MavridisChristos/online-deterministic-annealing">(GitHub)</a> 
+links: <b> Links:</b> <a href="/assets/pdf/publications/mavridis2026real.pdf">(TAC26)</a> <a href="/assets/pdf/publications/mavridis2025hybrid.pdf">(ECC25)</a> <a href="https://github.com/MavridisChristos/online-deterministic-annealing">(GitHub)</a> 
 img: assets/giff/hybrid-radar-graph.png
 img2: 
 urllink: 

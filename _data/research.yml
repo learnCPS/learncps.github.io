@@ -1,0 +1,123 @@
+# Content of the Research page (_pages/research.md).
+# Source: LearnCPS lab description and poster (Nov 2026).
+# Colours follow the poster palette (lcps.sty); icons are Font Awesome 6 solid names.
+
+disciplines:
+  - title: Control
+    icon: fa-sliders
+    color: "#9A6B8E"
+    text: Dynamical systems, feedback, stability, modeling.
+  - title: Optimization
+    icon: fa-bullseye
+    color: "#5B4FC4"
+    text: Computational science, analysis, probability theory.
+  - title: Learning
+    icon: fa-brain
+    color: "#3B6EA8"
+    text: Information theory, data science, neuroscience.
+
+foundations:
+  - group: Constrained systems
+    color: "#4A3FB0"
+    items:
+      - title: Stochastic Optimization with Non-i.i.d. Data
+        icon: fa-bars-staggered
+        text: Stochastic recursions driven by noisy, Markovian and non-stationary data, the regime of any learner in closed loop, analyzed through their limiting ODEs.
+      - title: Constrained &amp; Manifold Optimization
+        icon: fa-draw-polygon
+        text: Optimization under constraints and on manifolds; learning the low-dimensional geometry of data and dynamics.
+  - group: Hybrid systems
+    color: "#5B4FC4"
+    items:
+      - title: Continuous-Time/Space Optimization &amp; Discretization
+        icon: fa-wave-square
+        text: Algorithms derived as discretizations of continuous-time flows, with guarantees preserved under discretization.
+      - title: Adaptive Quantization
+        icon: fa-table-cells
+        text: Task-aware quantization of data, states, actions, time, communication and models, with adaptive codebooks that allocate resolution where it matters for the downstream decision.
+  - group: Progressive systems
+    color: "#7052C0"
+    items:
+      - title: Homotopy Optimization &amp; Bifurcation Analysis
+        icon: fa-code-branch
+        text: Tracking solution paths as a homotopy (annealing) parameter varies; bifurcations indicate when and how model structure must change.
+      - title: Growing, Hierarchical &amp; Invariant Representations
+        icon: fa-sitemap
+        text: Representations that grow in complexity only where the data demand it, organize into multi-resolution hierarchies, and respect system invariances.
+  - group: Multi-agent systems
+    color: "#5466C6"
+    items:
+      - title: Evolutionary &amp; Population-Based Optimization
+        icon: fa-dna
+        text: Gradient-free, population-based global search for policy and controller design, combined with gradient-based refinement.
+      - title: Distributed &amp; Game-Theoretic Optimization
+        icon: fa-network-wired
+        text: Optimization and learning over networks of agents with local information, including consensus, distributed algorithms, and games among interacting decision makers.
+
+directions:
+  - group: Learning from interaction
+    color: "#3B6EA8"
+    items:
+      - title: Partially-Observable Learning
+        icon: fa-eye-slash
+        text: Reinforcement learning under partial observability, belief representations and memory from observation streams, and vision-language-action (VLA) models.
+        tags: [POMDPs, RL, VLA]
+      - title: Imitation Learning
+        icon: fa-chalkboard-user
+        text: Learning policies from human or algorithmic demonstrations, capturing skills that are hard to encode as rewards.
+        tags: [Demonstrations, Human experts]
+      - title: Active Learning
+        icon: fa-magnifying-glass
+        text: Selecting informative data through information-seeking exploration and experiment design when interaction is costly.
+        tags: [Exploration, Experiment design]
+  - group: Learning models
+    color: "#5E8C31"
+    items:
+      - title: Predictive Learning
+        icon: fa-chart-line
+        text: Uncertainty-aware world models embedded in learning-based model predictive control, enabling planning over predicted futures and online adaptation.
+        tags: [World models, Learning-based MPC]
+      - title: Hybrid Learning
+        icon: fa-toggle-on
+        text: Learning hybrid systems that couple discrete decisions and switching dynamics with continuous control.
+        tags: [Hybrid systems, Switching dynamics]
+  - group: Learning with guarantees
+    color: "#1F8A7A"
+    items:
+      - title: Safe Learning
+        icon: fa-shield-halved
+        text: Learning-based control with guarantees of constraint satisfaction, invariance and stability, during learning and after deployment.
+        tags: [Constraints, Stability]
+      - title: Robust Learning
+        icon: fa-right-left
+        text: Performance under change, including transfer learning, distribution shift, the sim2real gap, and risk-sensitive criteria.
+        tags: [Transfer, Sim2Real, Risk sensitivity]
+      - title: Explainable Learning
+        icon: fa-lightbulb
+        text: Models whose structure, such as prototypes and hierarchies, can be inspected and verified by humans.
+        tags: [Interpretability, Verification]
+  - group: Learning across scales
+    color: "#B5536B"
+    items:
+      - title: Embedded Learning
+        icon: fa-microchip
+        text: Lightweight, online and progressively growing models that run on embedded hardware under memory, energy and latency budgets.
+        tags: [Online learning, Real-time, Resource-aware]
+      - title: Collective Learning
+        icon: fa-diagram-project
+        text: Learning in networks and swarms, inferring interaction laws and the emergence of leadership, trust, implicit communication and self-organization.
+        tags: [Interaction laws, Leadership, Trust, Self-organization]
+
+applications:
+  - title: Intelligent Robotics
+    icon: fa-robot
+    text: UAVs and swarms, autonomous cars, manipulators and industrial robots.
+  - title: Human&ndash;Robot Collaboration
+    icon: fa-handshake
+    text: Learning from and adapting to human partners, brain&ndash;robot interfaces, safe physical interaction and shared autonomy.
+  - title: Smart Cities &amp; Infrastructure
+    icon: fa-city
+    text: Mobility, energy and infrastructure networks; large-scale multi-agent coordination.
+  - title: AI in Healthcare
+    icon: fa-heart-pulse
+    text: Data-efficient, interpretable decision support and assistive technology.

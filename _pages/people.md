@@ -3,27 +3,26 @@ layout: page
 title: People
 stitle: People
 permalink: /people/
-description:
+description: The team behind LearnCPS.
 nav: true
 nav_order: 4
 ---
 
-<h2> Principal Investigator </h2>
+<div class="lcps-research lcps-people">
 
-<div class="card mt-3 p-3">
-  <div class="row align-items-center">
-    <div class="col-sm-3 text-center">
-      <img src="{{ '/assets/img/profile_pic.png' | relative_url }}" alt="Christos Mavridis" class="img-fluid z-depth-1 rounded-circle" style="max-width: 140px;">
-    </div>
-    <div class="col-sm-9 pi-info">
+<h2 class="lcps-section">Principal Investigator</h2>
+
+<div class="pi-card">
+  <div class="pi-card-row">
+    <img src="{{ '/assets/img/profile_pic.png' | relative_url }}" alt="Christos Mavridis" class="pi-photo">
+    <div class="pi-info">
       <div class="pi-info-text">
-        <h3 class="card-title font-weight-medium mt-3 mt-sm-0">Christos Mavridis</h3>
-        <p class="card-text mb-2">Assistant Professor, TU Wien Informatics</p>
-        <p class="card-text mb-0">
-          <a target="_blank" rel="noopener noreferrer" href="https://mavridischristos.github.io/">Personal website</a>
-          &middot;
-          <a target="_blank" rel="noopener noreferrer" href="https://informatics.tuwien.ac.at/people/christos-mavridis">TU Wien page</a>
-        </p>
+        <h3 class="pi-name">Christos Mavridis</h3>
+        <p class="pi-role">Assistant Professor &middot; TU Wien Informatics</p>
+        <div class="pi-links">
+          <a target="_blank" rel="noopener noreferrer" href="https://mavridischristos.github.io/"><i class="fa-solid fa-globe"></i> Personal website</a>
+          <a target="_blank" rel="noopener noreferrer" href="https://informatics.tuwien.ac.at/people/christos-mavridis"><i class="fa-solid fa-building-columns"></i> TU Wien page</a>
+        </div>
       </div>
       <button type="button" class="pi-bio-toggle" aria-expanded="false" aria-controls="pi-bio">
         <i class="fa-regular fa-id-card"></i>
@@ -45,6 +44,14 @@ nav_order: 4
       </div>
     </div>
   </div>
+</div>
+
+<h2 class="lcps-section">PhD Students</h2>
+{% include people_grid.liquid people=site.data.people.phd anchor="phd" role="PhD Student" join="See available PhD openings" %}
+
+<h2 class="lcps-section">MSc Students</h2>
+{% include people_grid.liquid people=site.data.people.msc anchor="msc" role="MSc Student" empty="See available MSc theses" %}
+
 </div>
 
 <script>

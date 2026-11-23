@@ -1,0 +1,37 @@
+{% comment %}
+  Grid of lab members from _data/people.yml.
+  Usage: {% include people_grid.liquid people=site.data.people.phd role="PhD Student" empty="..." join="..." %}
+    empty: text of a small "join" link shown under the section when it has no members
+    join:  text of a small "join" link always shown under the members
+    anchor: section of the Join Us page the link points to (e.g. phd)
+{% endcomment %}
+<div class="people-grid">
+  {% for p in include.people %}
+    {% assign words = p.name | split: ' ' %}
+    <div class="person-card">
+      {% if p.photo %}
+        <img class="person-photo" src="{{ p.photo | prepend: '/assets/img/people/' | relative_url }}" alt="{{ p.name }}" loading="lazy">
+      {% else %}
+        <div class="person-photo person-initials" aria-hidden="true">{{ words.first | slice: 0 }}{{ words.last | slice: 0 }}</div>
+      {% endif %}
+      <div class="person-info">
+        <h4 class="person-name">
+          {% if p.website %}<a href="{{ p.website }}" target="_blank" rel="noopener">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}
+        </h4>
+        <p class="person-role">{{ p.role | default: include.role }}{% if p.since %} &middot; since {{ p.since }}{% endif %}</p>
+        {% if p.topic %}<p class="person-topic">{{ p.topic }}</p>{% endif %}
+        {% if p.co_advisor %}<p class="person-topic">with {{ p.co_advisor }}</p>{% endif %}
+        {% if p.email %}<p class="person-topic"><a href="mailto:{{ p.email }}"><i class="fa-regular fa-envelope"></i> {{ p.email }}</a></p>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% assign join_text = include.join %}
+{% if join_text == nil %}
+  {% if include.people.size == 0 or include.people == nil %}{% assign join_text = include.empty %}{% endif %}
+{% endif %}
+{% if join_text %}
+  <p class="people-join">
+    <a href="{{ '/join/' | relative_url }}{% if include.anchor %}#{{ include.anchor }}{% endif %}"><i class="fa-solid fa-user-plus"></i> {{ join_text }} <i class="fa-solid fa-arrow-right"></i></a>
+  </p>
+{% endif %}

@@ -76,11 +76,11 @@
 
 "Book":
   url:
-  color: "#f29105"
+  color: "#C47A1E" # poster amber (applications)
 
 "Patent":
   url: 
-  color: "#3fcbff"
+  color: "#1F8A7A" # poster teal (learning with guarantees)
 
 
 

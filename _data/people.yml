@@ -1,0 +1,24 @@
+# Lab members shown on the People page (_pages/people.md).
+# The PI card is written directly in the page; students are listed here.
+#
+# Fields (all optional except name):
+#   name:    full name
+#   photo:   file in assets/img/people/ (without it, the initials are shown)
+#   role:    shown under the name; defaults to the section's role
+#   topic:   one-line research topic
+#   since:   start year
+#   co_advisor: co-advisor name, shown as "with ..."
+#   website: personal page URL
+#   email:   address shown as a mail link
+
+phd:
+  - name: Elya Lygizou
+    # photo: elya-lygizou.jpg
+    # topic: Research topic
+    # since: 2026
+    # website: https://...
+
+msc: []
+  # - name: First Last
+  #   topic: Thesis title
+  #   since: 2026

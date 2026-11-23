@@ -15,12 +15,12 @@
   format: 2-col
   # note: "technical notes 6–8 pp"
 - direction: Controls
-  name: IFAC AUTOMATICA
+  name: IFAC Automatica
   pages: "~12 pp"  # unverified
   format: 2-col
   # note: "nominal length in two-column format; brief papers ~8"
 - direction: Controls
-  name: ELSEVIER SYSTEMS & CONTROL LETTERS (SCL)
+  name: Elsevier Systems & Control Letters (SCL)
   pages: "~6–8 pp"  # unverified
   format: 2-col
   # note: "typical published length (two-column)"
@@ -29,7 +29,7 @@
   pages: "10–12 pp"
   format: 2-col
 - direction: Controls
-  name: IEEE CONTROL SYSTEMS LETTERS (L-CSS)
+  name: IEEE Control Systems Letters (L-CSS)
   pages: "6 pp"
   format: 2-col
   # note: "hard limit; CDC/ACC presentation option"
@@ -38,7 +38,7 @@
   pages: "~25 pp"  # unverified
   format: 1-col
 - direction: Controls
-  name: IEEE TRANS. ON CYBERNETICS (T-CYB)
+  name: IEEE Trans. on Cybernetics (T-CYB)
   pages: "10–14 pp"
   format: 2-col
 
@@ -48,7 +48,7 @@
   format: 2-col
   # note: "submission ≤18 pp"
 - direction: Robotics
-  name: IEEE ROBOTICS AND AUTOMATION LETTERS (RA-L)
+  name: IEEE Robotics and Automation Letters (RA-L)
   pages: "6–8 pp"
   format: 2-col
 - direction: Robotics
@@ -57,11 +57,11 @@
   format: 2-col
   # note: "typical final length (two-column)"
 - direction: Robotics
-  name: ELSEVIER ROBOTICS & AUTONOMOUS SYSTEMS
+  name: Elsevier Robotics & Autonomous Systems
   pages: "no limit"  # unverified
   format: 1-col
 - direction: Robotics
-  name: FRONTIERS IN ROBOTICS & AI
+  name: Frontiers in Robotics & AI
   pages: "12–20 pp"  # unverified
   format: 2-col
 
@@ -84,68 +84,68 @@
   pages: "10–15 pp"  # unverified
   format: 2-col
 - direction: Learning
-  name: ELSEVIER NEURAL NETWORKS
+  name: Elsevier Neural Networks
   pages: "no limit"
   format: 1-col
 - direction: Learning
-  name: ELSEVIER PATTERN RECOGNITION
+  name: Elsevier Pattern Recognition
   pages: "20–35 pp"  # unverified
   format: 1-col
   # note: "double-spaced pages"
 - direction: Learning
-  name: SIAM J. ON MATHEMATICS OF DATA SCIENCE (SIMODS)
+  name: SIAM J. on Mathematics of Data Science (SIMODS)
   pages: "no limit (~20–40 pp)"  # unverified
   format: 1-col
 - direction: Learning
-  name: IEEE TRANS. ON INFORMATION THEORY
+  name: IEEE Trans. on Information Theory
   pages: "≤50 pp"
   format: 1-col
   # note: "final version ≤25 pp two-column"
 - direction: Learning
-  name: IEEE TRANS. ON SIGNAL PROCESSING
+  name: IEEE Trans. on Signal Processing
   pages: "13–16 pp"
   format: 2-col
   # note: "submission ≤13 pp, revision ≤16 pp"
 
 - direction: Human-Robot Collaboration
-  name: ACM TRANS. ON HUMAN-ROBOT INTERACTION (THRI)
+  name: ACM Trans. on Human-Robot Interaction (THRI)
   pages: "no limit"  # unverified
   format: 1-col
 - direction: Human-Robot Collaboration
-  name: IEEE TRANS. ON HUMAN-MACHINE SYSTEMS (THMS)
+  name: IEEE Trans. on Human-Machine Systems (THMS)
   pages: "10–14 pp"
   format: 2-col
 
 - direction: CPS
-  name: ELSEVIER NONLINEAR ANALYSIS - HYBRID SYSTEMS (NAHS)
+  name: Elsevier Nonlinear Analysis - Hybrid Systems (NAHS)
   pages: "6–25 pp"  # unverified
   format: 1-col
 - direction: CPS
-  name: ACM TRANS. ON CYBER-PHYSICAL SYSTEMS (TCPS)
+  name: ACM Trans. on Cyber-Physical Systems (TCPS)
   pages: "≤25 pp"  # unverified
   format: 1-col
 - direction: CPS
-  name: IEEE TRANS. ON INDUSTRIAL CYBER-PHYSICAL SYSTEMS
+  name: IEEE Trans. on Industrial Cyber-Physical Systems
   pages: "10+ pp"  # unverified
   format: 2-col
   note: "charges beyond 10 pp; no maximum stated"
 - direction: CPS
-  name: IEEE TRANS. ON INDUSTRIAL INFORMATICS
+  name: IEEE Trans. on Industrial Informatics
   pages: "10–12 pp"
   format: 2-col
   # note: "submission ≤10 pp, strictly enforced"
 - direction: CPS
-  name: IEEE INTERNET OF THINGS JOURNAL
+  name: IEEE Internet of Things Journal
   pages: "8+ pp"
   format: 2-col
   note: "charges beyond 8 pp; no maximum stated"
 
 - direction: Communications
-  name: IEEE/ACM TRANS. ON NETWORKING (ToN)
+  name: IEEE/ACM Trans. on Networking (ToN)
   pages: "10–16 pp"
   format: 2-col
 - direction: Communications
-  name: IEEE JOURNAL ON SELECTED AREAS IN COMMUNICATIONS
+  name: IEEE Journal on Selected Areas in Communications
   pages: "8–13 pp"
   format: 2-col
   # note: "special issues only; ≤16 pp at revision"
@@ -159,38 +159,38 @@
   pages: "no limit"
   format: 2-col
 - direction: Communications
-  name: IEEE COMMUNICATIONS SURVEYS AND TUTORIALS
+  name: IEEE Communications Surveys and Tutorials
   pages: "30–38 pp"
   format: 2-col
 - direction: Communications
-  name: ELSEVIER COMPUTER NETWORKS
+  name: Elsevier Computer Networks
   pages: "no limit"  # unverified
   format: 1-col
 - direction: Communications
-  name: IEEE COMMUNICATIONS MAGAZINE
+  name: IEEE Communications Magazine
   pages: "≤5,500 words"
   format: magazine
   # note: "≤6 figures/tables, ≤15 references"
 - direction: Communications
-  name: IEEE NETWORK
+  name: IEEE Network
   pages: "≤4,500 words"
   format: magazine
   # note: "≤6 figures/tables, ≤15 references"
 
 - direction: Transportation
-  name: IEEE TRANS. ON INTELLIGENT TRANSPORTATION SYSTEMS
+  name: IEEE Trans. on Intelligent Transportation Systems
   pages: "10–16 pp"
   format: 2-col
 - direction: Transportation
-  name: IEEE TRANS. ON INTELLIGENT VEHICLES
+  name: IEEE Trans. on Intelligent Vehicles
   pages: "10–16 pp"
   format: 2-col
 - direction: Transportation
-  name: ELSEVIER TRANSPORTATION RESEARCH PART C
+  name: Elsevier Transportation Research Part C
   pages: "no limit (~8,000 words)"  # unverified
   format: 1-col
 - direction: Transportation
-  name: SAGE TRANSPORTATION RESEARCH RECORD
+  name: SAGE Transportation Research Record
   pages: "7,500 words"
   format: 1-col
   # note: "limit for the TRB Annual Meeting route; direct submissions have none"

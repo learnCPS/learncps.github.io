@@ -4,7 +4,7 @@ title: Hierarchical Communication-Aware Motion Planning
 abstract: <b>Hierarchical modeling and adaptation of hybrid network digital twin</b> for multi-agent planning under wireless communication constraints, including QoS and handover behavior.
 details: Collaboration between Christos Mavridis (PI) and Ericsson Research. 
 keywords: 
-links: <b> Links:</b> <a href="/assets/pdf/mavridis2026learning.pdf">(NAHS26)</a> 
+links: <b> Links:</b> <a href="/assets/pdf/publications/mavridis2026learning.pdf">(NAHS26)</a> 
 img: assets/giff/mavridis_ssf24_image.png
 img2: 
 urllink: 

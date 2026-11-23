@@ -1,0 +1,32 @@
+{% comment %}
+  List of open positions from _data/openings.yml.
+  Usage: {% include openings_list.liquid items=site.data.openings.phd empty="..." %}
+{% endcomment %}
+{% if include.items and include.items.size > 0 %}
+  <div class="openings">
+    {% for o in include.items %}
+      <article class="opening-card">
+        <div class="opening-main">
+          <h4 class="opening-title">{{ o.title }}</h4>
+          {% if o.note %}<p class="opening-note">{{ o.note }}</p>{% endif %}
+          {% if o.keywords %}
+            <div class="lcps-tags">
+              {% for k in o.keywords %}<span>{{ k }}</span>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="opening-links">
+          {% if o.pdf %}
+            {% if o.pdf contains '://' %}{% assign pdf_url = o.pdf %}{% else %}{% assign pdf_url = o.pdf | prepend: '/assets/pdf/openings/' | relative_url %}{% endif %}
+            <a class="opening-link" href="{{ pdf_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Description</a>
+          {% endif %}
+          {% if o.tiss %}
+            <a class="opening-link" href="{{ o.tiss }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> TISS</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="openings-empty"><i class="fa-regular fa-clock"></i> {{ include.empty }}</p>
+{% endif %}
