@@ -1,29 +1,59 @@
 {% comment %}
   List of open positions from _data/openings.yml.
   Usage: {% include openings_list.liquid items=site.data.openings.phd empty="..." %}
+  Openings whose deadline has passed (at build time) are left out.
 {% endcomment %}
-{% if include.items and include.items.size > 0 %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign open_count = 0 %}
+{% for o in include.items %}
+  {% assign o_deadline = o.deadline | date: '%Y-%m-%d' %}
+  {% if o.deadline == nil or o_deadline >= today %}{% assign open_count = open_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% if open_count > 0 %}
   <div class="openings">
     {% for o in include.items %}
+      {% assign o_deadline = o.deadline | date: '%Y-%m-%d' %}
+      {% if o.deadline and o_deadline < today %}{% continue %}{% endif %}
       <article class="opening-card">
-        <div class="opening-main">
-          <h4 class="opening-title">{{ o.title }}</h4>
-          {% if o.note %}<p class="opening-note">{{ o.note }}</p>{% endif %}
-          {% if o.keywords %}
-            <div class="lcps-tags">
-              {% for k in o.keywords %}<span>{{ k }}</span>{% endfor %}
+        <div class="opening-row">
+          <div class="opening-main">
+            <h4 class="opening-title">{{ o.title }}</h4>
+            {% if o.note %}<p class="opening-note">{{ o.note }}</p>{% endif %}
+            {% if o.keywords %}
+              <div class="lcps-tags">
+                {% for k in o.keywords %}<span>{{ k }}</span>{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="opening-side">
+            {% if o.deadline %}
+              <p class="opening-deadline"><i class="fa-regular fa-calendar"></i> Apply by {{ o.deadline | date: '%B %-d, %Y' }}</p>
+            {% endif %}
+            <div class="opening-links">
+              {% if o.pdf %}
+                {% if o.pdf contains '://' %}{% assign pdf_url = o.pdf %}{% else %}{% assign pdf_url = o.pdf | prepend: '/assets/pdf/openings/' | relative_url %}{% endif %}
+                <a class="opening-link" href="{{ pdf_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Description</a>
+              {% endif %}
+              {% if o.tiss %}
+                <a class="opening-link" href="{{ o.tiss }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> TISS</a>
+              {% endif %}
+              {% if o.posting %}
+                <a class="opening-link opening-apply" href="{{ o.posting }}" target="_blank" rel="noopener">Job posting <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              {% endif %}
+              {% if o.apply %}
+                <a class="opening-link opening-apply" href="{{ o.apply }}" target="_blank" rel="noopener">Apply <i class="fa-solid fa-arrow-right"></i></a>
+              {% endif %}
             </div>
-          {% endif %}
+          </div>
         </div>
-        <div class="opening-links">
-          {% if o.pdf %}
-            {% if o.pdf contains '://' %}{% assign pdf_url = o.pdf %}{% else %}{% assign pdf_url = o.pdf | prepend: '/assets/pdf/openings/' | relative_url %}{% endif %}
-            <a class="opening-link" href="{{ pdf_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Description</a>
-          {% endif %}
-          {% if o.tiss %}
-            <a class="opening-link" href="{{ o.tiss }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> TISS</a>
-          {% endif %}
-        </div>
+        {% if o.details %}
+          <details class="opening-details">
+            <summary>Details <i class="fa-solid fa-chevron-down"></i></summary>
+            <ul>
+              {% for d in o.details %}<li>{{ d }}</li>{% endfor %}
+            </ul>
+          </details>
+        {% endif %}
       </article>
     {% endfor %}
   </div>

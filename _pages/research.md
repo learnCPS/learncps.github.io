@@ -143,12 +143,4 @@ nav_order: 1
   })();
 </script>
 
-<!-- <div class="lcps-cta">
-  <div>
-    <strong>Join us &amp; collaborate</strong>
-    <span>We are looking for students and researchers who want to work at the intersection of control, optimization and learning.</span>
-  </div>
-  <a class="lcps-btn lcps-btn-light" href="{{ '/join/' | relative_url }}">Open positions <i class="fa-solid fa-arrow-right"></i></a>
-</div> -->
-
 </div>

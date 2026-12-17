@@ -70,3 +70,9 @@
           links:
             - label: Notes
               url: https://cpb-us-w2.wpmucdn.com/u.osu.edu/dist/5/7046/files/2014/10/UnivChic_WritingProg-1grt232.pdf
+    - title: Media
+      items:
+        - title: "#5QW: Five Questions With Christos Mavridis"
+          url: https://informatics.tuwien.ac.at/news/3296
+          icon: fa-comments
+          description: A short conversation with TU Wien Informatics about learning and cyber-physical systems and more.

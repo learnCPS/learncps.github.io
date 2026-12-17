@@ -6,6 +6,11 @@
 #   pdf:      description PDF; a file name in assets/pdf/openings/ or a full URL
 #   tiss:     link to the TU Wien TISS page
 #   note:     optional short line (e.g. start date, funding, "co-supervised with ...")
+#   posting:  link to the official job posting (e.g. jobs.tuwien.ac.at)
+#   apply:    link to the application form
+#   deadline: application deadline, YYYY-MM-DD; the opening is hidden automatically
+#             once the site is rebuilt after this date
+#   details:  optional list of short points, shown under "Details"
 #
 # Example:
 #   - title: Safe Reinforcement Learning for Autonomous Drones
@@ -14,7 +19,16 @@
 #     tiss: https://tiss.tuwien.ac.at/...
 #     note: Start in spring 2027
 
-phd: []
+phd:
+  - title: "PhD Position: Machine Learning for Cyber-Physical-Human Systems"
+    note: University Assistant (Prae-Doc) · 40 h/week · 4 years · Start March 2027
+    keywords: [Machine learning, Control, Reinforcement learning, Hybrid learning, Robotics]
+    posting: https://jobs.tuwien.ac.at/Job/274937
+    pdf: phd-ml-cphs-2027.pdf
+    deadline: 2027-02-04
+    details:
+      - 'Applications are accepted only through the TU Wien online application form: <a href="https://jobs.tuwien.ac.at/Job/274937" target="_blank" rel="noopener">jobs.tuwien.ac.at/Job/274937</a>'
+      - Female applicants are explicitly encouraged to apply.
 
 msc: []
 

@@ -301,19 +301,6 @@ body .home-hero h1.home-title {
   color: #b8d5f2;
 }
 
-.home-mission {
-  max-width: 36rem;
-  margin: 0 0 1.75rem;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.86);
-
-  strong {
-    color: #ffffff;
-    font-weight: 600;
-  }
-}
-
 .home-actions {
   display: flex;
   flex-wrap: wrap;
@@ -348,68 +335,6 @@ body .home-hero h1.home-title {
   }
 }
 
-.home-hero-card {
-  padding: 1.4rem 1.4rem 1.2rem;
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(6px);
-}
-
-.home-disciplines {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0.6rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  position: relative;
-
-  // thin vertical line linking the three nodes
-  &::before {
-    content: "";
-    position: absolute;
-    left: 1.2rem;
-    top: 1.4rem;
-    bottom: 1.4rem;
-    width: 2px;
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  li {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    padding: 0.5rem 0;
-  }
-
-  i {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 50%;
-    background: var(--c);
-    color: #ffffff;
-    font-size: 1rem;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
-  }
-
-  span {
-    font-size: 0.8rem;
-    line-height: 1.35;
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  strong {
-    display: block;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #ffffff;
-  }
-}
-
-.home-loop,
 .lcps-loop {
   display: flex;
   align-items: center;
@@ -419,29 +344,6 @@ body .home-hero h1.home-title {
   font-size: 0.85rem;
 }
 
-.home-loop {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-
-  span {
-    color: #ffffff;
-  }
-
-  i {
-    color: $lcps-sky;
-  }
-}
-
-.home-tu {
-  display: block;
-  height: 1.6rem;
-  width: auto;
-  margin: 1.1rem auto 0;
-  opacity: 0.85;
-}
-
 @media (max-width: 991.98px) {
   .home-hero {
     grid-template-columns: 1fr;
@@ -449,9 +351,7 @@ body .home-hero h1.home-title {
     padding: 2.75rem 0 2.5rem;
   }
 
-  .home-hero-card {
-    max-width: 420px;
-  }
+  
 }
 
 @media (max-width: 576px) {
@@ -459,9 +359,7 @@ body .home-hero h1.home-title {
     padding: 2.25rem 0 2rem;
   }
 
-  .home-mission {
-    font-size: 1rem;
-  }
+  
 }
 
 /* -------------------------------------------------------- Home: sections -- */
@@ -487,16 +385,6 @@ body .home-hero h1.home-title {
       margin-left: 0.2rem;
     }
   }
-}
-
-.home-section-lead {
-  color: var(--lcps-muted);
-  max-width: 46rem;
-  margin-bottom: 1.25rem;
-}
-
-.home-network {
-  margin-bottom: 3rem;
 }
 
 .home-news {
@@ -711,31 +599,6 @@ html[data-theme="dark"] .home-explore-links a {
   }
 }
 
-// Smaller figure on the home page; clicking opens it full size (medium-zoom)
-.lcps-figure-compact {
-  max-width: 640px;
-  margin: 0 auto;
-
-  img[data-zoomable] {
-    cursor: zoom-in;
-  }
-
-  figcaption {
-    color: var(--lcps-muted);
-  }
-}
-
-.lcps-zoom-hint {
-  display: block;
-  margin-top: 0.3rem;
-  font-weight: 600;
-  color: var(--global-theme-color);
-
-  i {
-    margin-right: 0.25rem;
-  }
-}
-
 // Zoomed images open above the fixed navbar (z-index 1030)
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
@@ -793,10 +656,7 @@ html[data-theme="dark"] .lcps-figure img {
     }
   }
 
-  .lcps-intro p {
-    margin: 0;
-    line-height: 1.7;
-  }
+  
 
   .lcps-loop {
     flex-direction: column;
@@ -1009,37 +869,6 @@ html[data-theme="dark"] .lcps-tags span {
 
 .lcps-research .lcps-figure {
   margin-top: 1rem;
-}
-
-.lcps-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin: 3rem 0 1rem;
-  padding: 1.5rem 1.75rem;
-  border-radius: 0.9rem;
-  color: #ffffff;
-  background:
-    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(59, 110, 168, 0.6), transparent 70%),
-    $lcps-navy;
-
-  strong {
-    display: block;
-    font-size: 1.2rem;
-    margin-bottom: 0.2rem;
-    color: #ffffff;
-  }
-
-  span {
-    font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  > div {
-    flex: 1 1 22rem;
-  }
 }
 
 /* ---------------------------------------------------------- Site credits -- */
@@ -1657,23 +1486,6 @@ body .person-card h4.person-name {
   color: var(--lcps-muted);
 }
 
-// "Join us" card when a section has no members yet
-.person-open {
-  border-style: dashed;
-  background: transparent;
-
-  &:hover {
-    text-decoration: none;
-    border-color: $lcps-blue;
-  }
-
-  .person-initials {
-    font-size: 1.2rem;
-    background: var(--lcps-surface);
-    color: $lcps-blue;
-  }
-}
-
 // Small "join" link under a people section
 .lcps-research p.people-join {
   margin: 0.6rem 0 0;
@@ -1709,10 +1521,6 @@ body .person-card h4.person-name {
 }
 
 .opening-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
   padding: 0.9rem 1.1rem;
   border-radius: 0.75rem;
   border: 1px solid var(--lcps-card-border);
@@ -1792,10 +1600,102 @@ body .opening-card h4.opening-title {
   }
 }
 
-@media (max-width: 576px) {
-  .opening-card {
+// title, note and keywords on the left; deadline and buttons on the right
+.opening-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.opening-side {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.lcps-research .opening-card p.opening-deadline {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #c47a1e;
+
+  i {
+    margin-right: 0.25rem;
+  }
+}
+
+// the main call to action
+.opening-link.opening-apply {
+  color: #ffffff !important;
+  border-color: transparent;
+  background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+
+  i {
+    color: $lcps-sky;
+  }
+
+  &:hover {
+    background: linear-gradient(160deg, #16406f 0%, $lcps-blue 100%);
+  }
+}
+
+.opening-details {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--lcps-card-border);
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $lcps-blue;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    i {
+      font-size: 0.7rem;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] summary i {
+    transform: rotate(180deg);
+  }
+
+  ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+
+    li {
+      margin-bottom: 0.3rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--global-text-color);
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .opening-row {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .opening-side {
+    align-items: flex-start;
+  }
+
+  .opening-links {
+    flex-wrap: wrap;
   }
 }
 
@@ -1827,7 +1727,6 @@ body .opening-card h4.opening-title {
   line-height: 1.7;
 }
 
-.apply-mail,
 .apply-subject {
   display: inline-block;
   padding: 0.05rem 0.5rem;
@@ -1900,14 +1799,7 @@ body .opening-card h4.opening-title {
     }
   }
 
-  .apply-mail {
-    margin-top: 0.35rem;
-
-    i {
-      margin-right: 0.3rem;
-      color: $lcps-blue;
-    }
-  }
+  
 }
 
 .contact-address .contact-phone {
@@ -2179,164 +2071,8 @@ html[data-theme="dark"] .lcps-planner {
   line-height: 1.7;
 }
 
-.hc-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-
-  span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--lcps-heading);
-    background: var(--lcps-surface);
-    border: 1px solid var(--lcps-card-border);
-
-    i {
-      color: $lcps-blue;
-    }
-  }
-}
-
-// The eight questions: numbered cards, two per row
-ol.hc-questions {
-  counter-reset: hc;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0 0;
-  padding: 0;
-
-  li {
-    counter-increment: hc;
-    position: relative;
-    padding: 1rem 1.1rem 1rem 3.6rem;
-    border-radius: 0.75rem;
-    border: 1px solid var(--lcps-card-border);
-    background: var(--lcps-card-bg);
-
-    &::before {
-      content: counter(hc);
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      display: grid;
-      place-items: center;
-      width: 1.9rem;
-      height: 1.9rem;
-      border-radius: 50%;
-      font-family: "Archivo", "Inter", sans-serif;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
-    }
-  }
-
-  h4 {
-    margin: 0.2rem 0 0.4rem;
-    font-family: "Inter", sans-serif;
-    font-size: 0.98rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--lcps-heading);
-  }
-
-  p {
-    margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: var(--lcps-muted);
-  }
-}
-
 @media (max-width: 767.98px) {
-  ol.hc-questions {
-    grid-template-columns: 1fr;
-  }
-}
-
-.hc-tip {
-  display: flex;
-  gap: 0.9rem;
-  align-items: flex-start;
-  margin: 1.25rem 0 0;
-  padding: 1rem 1.2rem;
-  border-radius: 0.75rem;
-  border-left: 4px solid #c47a1e;
-  background: color-mix(in srgb, #c47a1e 8%, var(--global-bg-color));
-
-  i {
-    margin-top: 0.2rem;
-    color: #c47a1e;
-  }
-
-  p {
-    margin: 0;
-    line-height: 1.6;
-  }
-
-  strong {
-    color: var(--lcps-heading);
-  }
-}
-
-// Question -> where it goes: one row per mapping
-.hc-map {
-  display: grid;
-  gap: 0;
-  margin-top: 0.75rem;
-  border-radius: 0.75rem;
-  border: 1px solid var(--lcps-card-border);
-  background: var(--lcps-card-bg);
-  overflow: hidden;
-}
-
-.hc-row {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
-  padding: 0.75rem 1.1rem;
-  border-bottom: 1px solid var(--lcps-card-border);
-  line-height: 1.55;
-
-  &:last-child {
-    border-bottom: 0;
-  }
-
-  &:nth-child(even) {
-    background: var(--lcps-surface);
-  }
-
-  > div {
-    color: var(--global-text-color);
-  }
-
-  strong {
-    color: var(--lcps-heading);
-  }
-}
-
-.hc-q {
-  flex: none;
-  min-width: 2.6rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  text-align: center;
-  font-family: "Archivo", "Inter", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: #ffffff !important;
-  background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
-
-  i {
-    font-size: 0.85em;
-  }
+  
 }
 
 // Compact layout: all eight questions visible at once on a desktop screen
@@ -2361,58 +2097,12 @@ ol.hc-questions {
   }
 }
 
-ol.hc-questions.hc-compact {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-
-  li {
-    padding: 0.65rem 0.8rem 0.7rem;
-
-    // the number runs inline with the question, so the note keeps the full width
-    &::before {
-      content: none;
-    }
-  }
-
-  h4 {
-    margin: 0 0 0.3rem;
-    font-size: 0.86rem;
-    line-height: 1.35;
-
-    &::before {
-      content: counter(hc);
-      display: inline-grid;
-      place-items: center;
-      width: 1.35rem;
-      height: 1.35rem;
-      margin-right: 0.4rem;
-      border-radius: 50%;
-      vertical-align: 1px;
-      font-family: "Archivo", "Inter", sans-serif;
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
-    }
-  }
-
-  p {
-    font-size: 0.8rem;
-    line-height: 1.45;
-  }
-}
-
 @media (max-width: 991.98px) {
-  ol.hc-questions.hc-compact {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  
 }
 
 @media (max-width: 576px) {
-  ol.hc-questions.hc-compact {
-    grid-template-columns: 1fr;
-  }
+  
 }
 
 .lcps-catechism .hc-history p {
@@ -2526,5 +2216,317 @@ ol.hc-questions.hc-compact {
   &:hover {
     color: #ffffff;
     text-decoration-color: #ffffff;
+  }
+}
+
+/* ------------------------------------------------- Home: open positions -- */
+
+.home-openings {
+  margin-bottom: 2.5rem;
+}
+
+.home-openings-list {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--lcps-card-border);
+    border-left: 4px solid #c47a1e;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, #c47a1e 7%, transparent), transparent 60%),
+      var(--lcps-card-bg);
+  }
+}
+
+// PhD / MSc / BSc tile, the counterpart of the news date tile
+.home-opening-kind {
+  flex: none;
+  width: 3.6rem;
+  padding: 0.45rem 0;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #ffffff !important;
+  background: linear-gradient(160deg, $lcps-navy 0%, #123a66 100%);
+}
+
+.home-opening-body {
+  flex: 1;
+  min-width: 0;
+
+  p {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: var(--lcps-muted);
+  }
+}
+
+.home-opening-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--lcps-heading);
+
+  &:hover {
+    color: var(--global-theme-color);
+  }
+}
+
+.home-opening-deadline {
+  margin-left: 0.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #c47a1e !important;
+}
+
+// Phones and small tablets: tile + text side by side, the Job posting button below the text
+@media (max-width: 767.98px) {
+  .home-openings-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.9rem;
+    row-gap: 0.6rem;
+    align-items: start;
+
+    > .opening-link {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  .home-opening-kind {
+    width: 3rem;
+    padding: 0.35rem 0;
+    font-size: 0.85rem;
+  }
+
+  .home-opening-deadline {
+    display: block;
+    margin: 0.2rem 0 0;
+  }
+}
+
+/* ------------------------------------------------ Home hero: light variant -- */
+
+.home-hero.home-hero--light {
+  color: $lcps-navy;
+
+  &::before {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(15, 45, 82, 0.1) 1px, transparent 1.6px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 90% at 85% 30%, rgba(59, 110, 168, 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 70% at 10% 110%, rgba(91, 79, 196, 0.08), transparent 70%),
+      linear-gradient(160deg, #f6f9fc 0%, #e8eff8 100%);
+  }
+
+  .home-kicker {
+    color: $lcps-blue;
+  }
+
+  h1.home-title {
+    color: $lcps-navy;
+  }
+
+  .home-subtitle {
+    color: $lcps-blue;
+
+    a {
+      text-decoration-color: rgba(59, 110, 168, 0.35);
+
+      &:hover {
+        color: $lcps-navy;
+        text-decoration-color: $lcps-navy;
+      }
+    }
+  }
+
+  
+
+  .lcps-btn-light {
+    color: #ffffff !important;
+    background: $lcps-navy;
+
+    &:hover {
+      background: #16406f;
+    }
+  }
+
+  .lcps-btn-ghost {
+    color: $lcps-navy !important;
+    border-color: rgba(15, 45, 82, 0.35);
+
+    &:hover {
+      border-color: $lcps-navy;
+      background: rgba(15, 45, 82, 0.05);
+    }
+  }
+
+  .home-crumbs a,
+  .home-crumbs span {
+    color: $lcps-navy;
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(15, 45, 82, 0.15);
+
+    &:hover {
+      color: $lcps-navy;
+      background: #ffffff;
+      border-color: rgba(15, 45, 82, 0.35);
+    }
+  }
+}
+
+// right column: the PI's message with photo
+.home-hero-pi {
+  margin: 0;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 45, 82, 0.1);
+  box-shadow: 0 10px 30px rgba(15, 45, 82, 0.08);
+
+  blockquote {
+    margin: 0 0 1.1rem;
+    padding: 0;
+    border: 0;
+    background: none; // the theme gives blockquotes a tinted box
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.12rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: #34404d;
+
+    // matching curly quotes, inline with the text
+    &::before,
+    &::after {
+      font-size: 1.6rem;
+      font-style: normal;
+      line-height: 0;
+      vertical-align: -0.35rem;
+      color: $lcps-blue;
+      opacity: 0.7;
+    }
+
+    &::before {
+      content: "\201C";
+      margin-right: 0.15rem;
+    }
+
+    &::after {
+      content: "\201D";
+      margin-left: 0.1rem;
+    }
+
+    strong {
+      color: $lcps-navy;
+    }
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    img {
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px rgba(15, 45, 82, 0.15);
+    }
+
+    a {
+      display: block;
+      font-weight: 700;
+      color: $lcps-navy;
+    }
+
+    small {
+      display: block;
+      font-size: 0.82rem;
+      color: $lcps-gray;
+    }
+  }
+}
+
+// E and F use a wider right column than the old icon card
+.home-hero.home-hero--light {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+body .home-hero.home-hero--light h1.home-title {
+  font-size: clamp(2rem, 3.6vw, 2.45rem);
+}
+
+@media (max-width: 991.98px) {
+  .home-hero.home-hero--light {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Dark mode: the light hero switches back to the navy look
+html[data-theme="dark"] .home-hero.home-hero--light {
+  color: #ffffff;
+
+  &::before {
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 1.6px) 0 0 / 22px 22px,
+      radial-gradient(ellipse 60% 90% at 85% 30%, rgba(59, 110, 168, 0.35), transparent 70%),
+      linear-gradient(160deg, #{$lcps-navy-deep} 0%, #{$lcps-navy} 100%);
+  }
+
+  .home-kicker,
+  .home-subtitle {
+    color: $lcps-sky;
+  }
+
+  h1.home-title {
+    color: #ffffff;
+  }
+
+  .lcps-btn-light {
+    color: $lcps-navy !important;
+    background: #ffffff;
+  }
+
+  .lcps-btn-ghost {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .home-crumbs a {
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .home-hero-pi {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.14);
+
+    blockquote {
+      color: rgba(255, 255, 255, 0.85);
+
+      strong {
+        color: #ffffff;
+      }
+    }
+
+    figcaption a {
+      color: #ffffff;
+    }
+
+    figcaption small {
+      color: rgba(255, 255, 255, 0.65);
+    }
   }
 }

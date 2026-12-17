@@ -1,0 +1,39 @@
+{% comment %}
+  Home page: current openings from _data/openings.yml (PhD, MSc, BSc).
+  Openings past their deadline are left out; with none open, nothing is shown.
+{% endcomment %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign kinds = "phd:PhD,msc:MSc,bsc:BSc" | split: "," %}
+{% capture rows %}
+  {% for kind in kinds %}
+    {% assign k = kind | split: ":" %}
+    {% assign key = k[0] %}
+    {% for o in site.data.openings[key] %}
+      {% assign o_deadline = o.deadline | date: '%Y-%m-%d' %}
+      {% if o.deadline and o_deadline < today %}{% continue %}{% endif %}
+      <li>
+        <span class="home-opening-kind">{{ k[1] }}</span>
+        <div class="home-opening-body">
+          <a class="home-opening-title" href="{{ '/join/' | relative_url }}#{{ key }}">{{ o.title }}</a>
+          <p>
+            {% if o.note %}{{ o.note }}{% endif %}
+            {% if o.deadline %}<span class="home-opening-deadline"><i class="fa-regular fa-calendar"></i> Apply by {{ o.deadline | date: '%B %-d, %Y' }}</span>{% endif %}
+          </p>
+        </div>
+        {% if o.posting %}<a class="opening-link opening-apply" href="{{ o.posting }}" target="_blank" rel="noopener">Job posting <i class="fa-solid fa-arrow-up-right-from-square"></i></a>{% endif %}
+      </li>
+    {% endfor %}
+  {% endfor %}
+{% endcapture %}
+{% assign rows_text = rows | strip %}
+{% if rows_text != "" %}
+<section class="home-openings">
+  <div class="home-section-head">
+    <h2>Open Positions</h2>
+    <a href="{{ '/join/' | relative_url }}">Join us <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <ul class="home-openings-list">
+    {{ rows }}
+  </ul>
+</section>
+{% endif %}
